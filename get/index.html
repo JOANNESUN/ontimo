@@ -153,12 +153,12 @@ h2{font-size:18px;margin:26px 0 10px}
   // Add ?stay=1 to the address to look at the page without being forwarded.
   if (/[?&]stay=1/.test(location.search)) return;
 
-  // Instagram, Facebook, Messenger and Threads on iPhone sometimes leave a blank page
-  // when sent to apps.apple.com, so there we open the App Store app directly and
-  // show a way out to Safari if nothing happens.
+  // Instagram, Facebook, Messenger and Threads on iPhone block itms-apps:// links, so
+  // the button and the redirect use the https apps.apple.com link everywhere (the
+  // in-app browser hands it to the App Store). If the page is still showing after
+  // 1.5 s, offer the way out to Safari.
   var inMetaIOS = isIOS && /Instagram|FBAN|FBAV|FBIOS|Barcelona/i.test(ua);
   if (inMetaIOS) {
-    ios.href = 'itms-apps://apps.apple.com/tw/app/id6808908688' + IOS_TAG;
     // Link opened again in Safari: keep the source, since Safari's user agent no longer shows it.
     var here = location.origin + location.pathname + '?utm_source=' + src + '&utm_campaign=' + campaign;
     if (/Instagram/i.test(ua)) {
